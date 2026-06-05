@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sonam 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Kalam:wght@400;700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Rajdhani', sans-serif;
+    overflow: hidden;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.8s ease;
+  }
+
+  .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .star {
+    position: absolute; background: white; border-radius: 50%;
+    animation: twinkle 2s infinite alternate;
+  }
+  @keyframes twinkle {
+    from { opacity: 0.15; transform: scale(1); }
+    to   { opacity: 1;    transform: scale(1.5); }
+  }
+
+  /* SCENE */
+  .scene {
+    position: relative; z-index: 10;
+    text-align: center;
+    display: flex; flex-direction: column; align-items: center;
+    gap: 20px; padding: 20px 30px;
+    max-width: 500px; width: 100%;
+  }
+
+  /* CHARACTER */
+  .character {
+    font-size: clamp(100px, 20vw, 180px);
+    line-height: 1;
+    filter: drop-shadow(0 8px 28px rgba(245,200,66,0.5));
+  }
+
+  @keyframes float    { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-16px) rotate(2deg)} }
+  @keyframes grind    { 0%{transform:translateY(0) rotate(-6deg) scale(1)} 100%{transform:translateY(-14px) rotate(6deg) scale(1.06)} }
+  @keyframes salute   { 0%,80%,100%{transform:translateY(0) rotate(0)} 40%{transform:translateY(-10px) rotate(-4deg)} }
+  @keyframes celebrate{ 0%{transform:scale(1) rotate(-3deg)} 100%{transform:scale(1.14) rotate(3deg)} }
+  @keyframes pulse    { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
+  @keyframes shake    { 0%,100%{transform:rotate(0)} 25%{transform:rotate(-8deg)} 75%{transform:rotate(8deg)} }
+  @keyframes spin     { 0%{transform:rotate(0)} 100%{transform:rotate(360deg)} }
+  @keyframes bounce   { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-20px)} }
+
+  .anim-float     { animation: float     3s ease-in-out infinite; }
+  .anim-grind     { animation: grind     0.55s ease-in-out infinite alternate; }
+  .anim-salute    { animation: salute    2s ease-in-out infinite; }
+  .anim-celebrate { animation: celebrate 0.7s ease-in-out infinite alternate; }
+  .anim-pulse     { animation: pulse     1.5s ease-in-out infinite; }
+  .anim-shake     { animation: shake     0.5s ease-in-out infinite; }
+  .anim-spin      { animation: spin      4s linear infinite; }
+  .anim-bounce    { animation: bounce    1s ease-in-out infinite; }
+
+  /* TEXT */
+  @keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
+
+  .slide-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(20px, 5vw, 30px);
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #f5c842;
+    opacity: 0; transform: translateY(12px);
+    animation: fadeUp 0.5s ease forwards 0.2s;
+  }
+
+  .slide-sub {
+    font-family: 'Kalam', cursive;
+    font-size: clamp(14px, 3.2vw, 19px);
+    color: rgba(255,255,255,0.85);
+    line-height: 1.65;
+    opacity: 0; transform: translateY(12px);
+    animation: fadeUp 0.5s ease forwards 0.4s;
+  }
+
+  .msg-box {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(245,200,66,0.35);
+    border-radius: 14px;
+    padding: 14px 24px;
+    font-family: 'Kalam', cursive;
+    font-size: clamp(13px, 2.8vw, 17px);
+    color: rgba(255,255,255,0.8);
+    line-height: 1.65;
+    max-width: 380px;
+    opacity: 0; transform: translateY(12px);
+    animation: fadeUp 0.5s ease forwards 0.6s;
+  }
+
+  .char-wrap { position: relative; display: inline-block; }
+
+  .glow-ring {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    border-radius: 50%; pointer-events: none;
+    transition: all 0.6s;
+  }
+
+  .badge {
+    position: absolute; bottom: 8px; right: -14px;
+    font-size: 38px;
+    animation: badgePop 0.5s cubic-bezier(0.34,1.56,0.64,1) forwards;
+    opacity: 0;
+  }
+  @keyframes badgePop { 0%{opacity:0;transform:scale(0)} to{opacity:1;transform:scale(1)} }
+
+  /* FINAL BIRTHDAY SLIDE */
+  .birthday-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 10vw, 68px);
+    font-weight: 900;
+    background: linear-gradient(135deg, #f5c842, #ff6b6b, #f5c842);
+    background-size: 200% auto;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 2s linear infinite, fadeUp 0.5s ease forwards;
+    opacity: 0; line-height: 1.1;
+  }
+  @keyframes shimmer { 0%{background-position:0% center} 100%{background-position:200% center} }
+
+  .birthday-sub {
+    font-family: 'Kalam', cursive;
+    font-size: clamp(15px, 3.5vw, 21px);
+    color: #fff; line-height: 1.7;
+    opacity: 0; animation: fadeUp 0.6s ease forwards 0.4s;
+  }
+  .hl { color: #f5c842; font-weight: 700; }
+
+  /* CONFETTI */
+  .confetti-piece {
+    position: fixed; opacity: 0;
+    animation: confettiFall 3.5s ease-in forwards;
+    z-index: 5; border-radius: 2px;
+  }
+  @keyframes confettiFall {
+    0%  { opacity:1; transform:translateY(-10px) rotate(0deg); }
+    100%{ opacity:0; transform:translateY(105vh) rotate(720deg); }
+  }
+
+  /* FLASH */
+  .flash {
+    position: fixed; inset: 0; background: white;
+    z-index: 100; pointer-events: none;
+    opacity: 0; transition: opacity 0.18s;
+  }
+  .flash.on { opacity: 0.65; }
+
+  /* DOTS */
+  .dots {
+    position: fixed; bottom: 68px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; gap: 8px; z-index: 20; flex-wrap: wrap;
+    justify-content: center; max-width: 300px;
+  }
+  .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    transition: all 0.4s;
+  }
+  .dot.active {
+    background: #f5c842;
+    box-shadow: 0 0 8px #f5c842;
+    transform: scale(1.4);
+  }
+
+  /* TAP HINT */
+  .tap-hint {
+    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+    font-size: 13px; letter-spacing: 2px;
+    color: rgba(255,255,255,0.3);
+    animation: pulseHint 2s ease-in-out infinite; z-index: 20;
+    white-space: nowrap;
+  }
+  @keyframes pulseHint { 0%,100%{opacity:0.25} 50%{opacity:0.75} }
+
+  /* STAGE BACKGROUNDS */
+  body.s0  { background: radial-gradient(ellipse at 50% 65%, #1a3a1a 0%, #091420 100%); }
+  body.s1  { background: radial-gradient(ellipse at 50% 65%, #2a1505 0%, #0d0820 100%); }
+  body.s2  { background: radial-gradient(ellipse at 50% 65%, #0d1f3a 0%, #060920 100%); }
+  body.s3  { background: radial-gradient(ellipse at 50% 65%, #1f0d2e 0%, #0a0515 100%); }
+  body.s4  { background: radial-gradient(ellipse at 50% 65%, #0a2a0a 0%, #071520 100%); }
+  body.s5  { background: radial-gradient(ellipse at 50% 65%, #2e1a00 0%, #150a00 100%); }
+  body.s6  { background: radial-gradient(ellipse at 50% 65%, #001a3a 0%, #000d2e 100%); }
+  body.s7  { background: radial-gradient(ellipse at 50% 65%, #1a001a 0%, #0d000d 100%); }
+  body.s8  { background: radial-gradient(ellipse at 50% 65%, #001a1a 0%, #00100d 100%); }
+  body.s9  { background: radial-gradient(ellipse at 50% 65%, #2a1a00 0%, #0d0800 100%); }
+</style>
+</head>
+<body class="s0">
+
+<div class="stars" id="stars"></div>
+<div class="flash" id="flash"></div>
+<div id="confettiBox"></div>
+
+<div class="scene" id="scene"></div>
+
+<div class="dots" id="dots"></div>
+<div class="tap-hint" id="tapHint">TAP ANYWHERE ✦</div>
+
+<script>
+// ── STAGE DATA ────────────────────────────────────────────────────
+const stages = [
+  {
+    emoji: '🍈',
+    anim: 'anim-float',
+    bg: 's0',
+    glow: 'rgba(76,175,80,0.25)',
+    title: 'A Litchi...',
+    sub: 'Tap to begin a story 🌟',
+    msg: null,
+    badge: null
+  },
+  {
+    emoji: '👶',
+    anim: 'anim-bounce',
+    bg: 's1',
+    glow: 'rgba(255,180,80,0.25)',
+    title: 'It All Began...',
+    sub: 'Once upon a time, a girl was born\nwho was meant to touch the sky. ✨',
+    msg: null,
+    badge: null
+  },
+  {
+    emoji: '🧒',
+    anim: 'anim-pulse',
+    bg: 's2',
+    glow: 'rgba(100,180,255,0.25)',
+    title: 'The Curious Kid',
+    sub: 'Big eyes. Bigger dreams.\nAlways asking "Why?" and "How high?" 🌈',
+    msg: null,
+    badge: null
+  },
+  {
+    emoji: '📚',
+    anim: 'anim-shake',
+    bg: 's3',
+    glow: 'rgba(180,100,255,0.25)',
+    title: 'The Grind Begins',
+    sub: 'Books. Notes. Late nights. Early mornings.\nShe chose the hard path. 💪',
+    msg: null,
+    badge: null
+  },
+  {
+    emoji: '👩‍💻',
+    anim: 'anim-grind',
+    bg: 's4',
+    glow: 'rgba(80,200,100,0.25)',
+    title: 'Full Hustle Mode 🔥',
+    sub: 'While others rested, she studied.\nWhile others doubted, she prepared.',
+    msg: 'No shortcuts. No excuses. Only results. 💯',
+    badge: null
+  },
+  {
+    emoji: '🏋️‍♀️',
+    anim: 'anim-grind',
+    bg: 's5',
+    glow: 'rgba(255,140,0,0.25)',
+    title: 'Body & Mind',
+    sub: 'She trained her body as hard\nas she trained her mind. 💥',
+    msg: 'Physical fitness. Mental strength.\nShe built both. 🇮🇳',
+    badge: null
+  },
+  {
+    emoji: '✈️',
+    anim: 'anim-float',
+    bg: 's6',
+    glow: 'rgba(0,120,255,0.25)',
+    title: 'Eyes on the Sky',
+    sub: 'The Indian Air Force called.\nAnd she answered. 🛩️',
+    msg: null,
+    badge: null
+  },
+  {
+    emoji: '👩‍✈️',
+    anim: 'anim-salute',
+    bg: 's7',
+    glow: 'rgba(200,100,255,0.25)',
+    title: 'Officer Sonam ✈️',
+    sub: 'The uniform is not worn — it is earned.\nShe earned every thread of it.',
+    msg: 'Serving the nation with honour, courage\nand dedication. Jai Hind! 🇮🇳🎖️',
+    badge: '🎖️'
+  },
+  {
+    emoji: '🌟',
+    anim: 'anim-spin',
+    bg: 's8',
+    glow: 'rgba(0,200,200,0.3)',
+    title: 'A True Inspiration',
+    sub: 'From a Litchi to the skies —\nyou proved that dreams have wings.',
+    msg: 'Every girl who looks up at a plane\nnow thinks: "I can do that too." 💫',
+    badge: null
+  },
+  {
+    type: 'birthday',
+    bg: 's9',
+  }
+];
+
+// ── SETUP ─────────────────────────────────────────────────────────
+let stage = 0;
+
+// Stars
+const starsEl = document.getElementById('stars');
+for (let i = 0; i < 130; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const sz = Math.random() * 3 + 1;
+  s.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;animation-delay:${Math.random()*3}s;animation-duration:${1.5+Math.random()*2}s;`;
+  starsEl.appendChild(s);
+}
+
+// Dots
+const dotsEl = document.getElementById('dots');
+for (let i = 0; i < stages.length; i++) {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i === 0 ? ' active' : '');
+  d.id = 'dot' + i;
+  dotsEl.appendChild(d);
+}
+
+// ── RENDER ────────────────────────────────────────────────────────
+function render(s) {
+  const data = stages[s];
+  document.body.className = data.bg;
+
+  // dots
+  for (let i = 0; i < stages.length; i++) {
+    document.getElementById('dot' + i).classList.toggle('active', i === s);
+  }
+
+  // tap hint text
+  const hint = document.getElementById('tapHint');
+  if (s === stages.length - 1) {
+    hint.style.display = 'none';
+  } else if (s === stages.length - 2) {
+    hint.textContent = 'ONE LAST TAP... ✦';
+  } else {
+    hint.textContent = 'TAP ANYWHERE ✦';
+    hint.style.display = '';
+  }
+
+  // birthday slide
+  if (data.type === 'birthday') {
+    document.getElementById('scene').innerHTML = `
+      <div class="char-wrap" style="position:relative;display:inline-block;">
+        <div class="glow-ring" style="width:300px;height:300px;background:radial-gradient(circle,rgba(245,200,66,0.4),transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);position:absolute;border-radius:50%;pointer-events:none;"></div>
+        <div class="character anim-celebrate" style="font-size:clamp(90px,17vw,150px)">🎂</div>
+      </div>
+      <div class="birthday-text">Happy Birthday<br>Sonam! 🎉</div>
+      <div class="birthday-sub">
+        From a <span class="hl">Litchi</span> to an <span class="hl">Air Force Officer</span>,<br>
+        from childhood dreams to the <span class="hl">Indian Sky</span>...<br><br>
+        You are proof that hard work, dedication<br>
+        and courage can make anything possible.<br><br>
+        <span class="hl">Wishing you the bluest skies,</span><br>
+        the proudest moments, and the<br>
+        <span class="hl">happiest birthday ever! 💛✈️🇮🇳</span>
+      </div>
+    `;
+    spawnConfetti();
+    return;
+  }
+
+  // normal slide
+  const glowStyle = `width:260px;height:260px;background:radial-gradient(circle,${data.glow},transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);position:absolute;border-radius:50%;pointer-events:none;`;
+
+  document.getElementById('scene').innerHTML = `
+    <div class="char-wrap" style="position:relative;display:inline-block;">
+      <div class="glow-ring" style="${glowStyle}"></div>
+      <div class="character ${data.anim}">${data.emoji}</div>
+      ${data.badge ? `<div class="badge">${data.badge}</div>` : ''}
+    </div>
+    <div class="slide-title">${data.title}</div>
+    <div class="slide-sub">${data.sub.replace(/\n/g,'<br>')}</div>
+    ${data.msg ? `<div class="msg-box">${data.msg.replace(/\n/g,'<br>')}</div>` : ''}
+  `;
+}
+
+// ── FLASH + ADVANCE ───────────────────────────────────────────────
+function advance() {
+  if (stage >= stages.length - 1) return;
+  const flash = document.getElementById('flash');
+  flash.classList.add('on');
+  setTimeout(() => {
+    flash.classList.remove('on');
+    stage++;
+    render(stage);
+  }, 200);
+}
+
+function spawnConfetti() {
+  const colors = ['#f5c842','#e63946','#a8dadc','#fff','#ff9800','#4caf50','#e040fb','#00bcd4'];
+  const box = document.getElementById('confettiBox');
+  box.innerHTML = '';
+  for (let i = 0; i < 90; i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    p.style.cssText = `left:${Math.random()*100}vw;top:-12px;background:${colors[Math.floor(Math.random()*colors.length)]};animation-delay:${Math.random()*2}s;animation-duration:${2.5+Math.random()*2}s;width:${6+Math.random()*10}px;height:${6+Math.random()*10}px;border-radius:${Math.random()>0.5?'50%':'2px'};`;
+    box.appendChild(p);
+  }
+}
+
+// ── INIT ──────────────────────────────────────────────────────────
+render(0);
+document.body.addEventListener('click', advance);
+</script>
+</body>
+</html>
